@@ -623,6 +623,15 @@
     .download-form:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
     .download-form strong { font-weight: 700; }
 
+    .download-form--disabled {
+      background: var(--chip);
+      border-color: transparent;
+      color: var(--on-surface-var);
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
     /* ============================================================
        ANIMACOES DE ENTRADA (mobile)
     ============================================================ */
@@ -1035,6 +1044,16 @@
 
     .feedback-btn:hover { background: var(--primary-dark); }
     .feedback-btn:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
+
+    .feedback-btn--disabled,
+    .feedback-btn:disabled {
+      background: var(--chip);
+      color: var(--on-surface-var);
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+      border: none;
+    }
 
     /* ============================================================
        DESKTOP (>= 860px)
@@ -1611,9 +1630,9 @@
             Baixar o PETECO
           </button>
           <div class="download-info">Periodo de testes encerrado. Download indisponivel.</div>
-          <a class="download-form" href="https://docs.google.com/forms/d/e/1FAIpQLSe9RkG9vC1gDS-uryTMQvatVFdi9cCAZNUjXWGvqwJMWBvZYg/viewform" target="_blank" rel="noopener">
-            <span><strong>Depois de testar,</strong> por favor, <strong><u>clique aqui</u></strong> para responder ao formulário de avaliação</span>
-          </a>
+          <span class="download-form download-form--disabled" aria-disabled="true">
+            <span>Formulario de avaliacao encerrado</span>
+          </span>
         </div>
       </div>
 
@@ -1887,9 +1906,9 @@
         Depois de usar o aplicativo, responda ao formulário de avaliação. Leva poucos
         minutos e a sua opinião é muito importante para o nosso Trabalho de Conclusão de Curso.
       </p>
-      <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe9RkG9vC1gDS-uryTMQvatVFdi9cCAZNUjXWGvqwJMWBvZYg/viewform" target="_blank" rel="noopener">
-        Responder o formulário
-      </a>
+      <button class="feedback-btn feedback-btn--disabled" type="button" disabled aria-disabled="true">
+        Formulario encerrado
+      </button>
     </div>
 
   </div>
