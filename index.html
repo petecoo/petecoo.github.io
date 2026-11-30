@@ -583,6 +583,15 @@
 
     .download-btn:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
 
+    .download-btn:disabled,
+    .download-btn[aria-disabled="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
+      transform: none;
+    }
+
     .download-info {
       font-size: 12px;
       color: var(--on-surface-var);
@@ -1595,13 +1604,13 @@
               <span><strong>Período de testes:</strong> o teste dura alguns dias. Os dados cadastrados serão usados só para fins acadêmicos e apagados ao final.</span>
             </li>
           </ul>
-          <button class="download-btn" id="downloadTrigger" type="button">
+          <button class="download-btn" id="downloadTrigger" type="button" disabled aria-disabled="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/>
             </svg>
             Baixar o PETECO
           </button>
-          <div class="download-info"><strong>Versão 1.0.5</strong> &middot; APK de 61 MB</div>
+          <div class="download-info">Periodo de testes encerrado. Download indisponivel.</div>
           <a class="download-form" href="https://docs.google.com/forms/d/e/1FAIpQLSe9RkG9vC1gDS-uryTMQvatVFdi9cCAZNUjXWGvqwJMWBvZYg/viewform" target="_blank" rel="noopener">
             <span><strong>Depois de testar,</strong> por favor, <strong><u>clique aqui</u></strong> para responder ao formulário de avaliação</span>
           </a>
