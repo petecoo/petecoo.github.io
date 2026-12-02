@@ -1109,18 +1109,31 @@
       border: none;
     }
 
-    /* QR code */
-    .qr-section {
+    /* Avaliacao + QR code */
+    .feedback-qr-section {
       background: var(--surface-soft);
       padding: 56px 20px;
       border-top: 1px solid var(--chip);
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
       gap: 20px;
-      text-align: center;
+      max-width: 1000px;
+      margin: 0 auto;
     }
 
+    @media (min-width: 720px) {
+      .feedback-qr-section {
+        flex-direction: row;
+        align-items: stretch;
+        max-width: none;
+        padding: 56px 40px;
+      }
+      .feedback-qr-section .feedback { flex: 1; }
+      .feedback-qr-section .qr-card  { flex-shrink: 0; width: 240px; }
+    }
+
+    /* QR code */
     .qr-title {
       font-size: 18px;
       font-weight: 700;
@@ -1944,7 +1957,7 @@
       font-weight: 700;
       color: var(--on-surface);
       padding: 32px 24px 0;
-      margin: 0 0 4px;
+      margin: 0 0 20px;
     }
 
     .screenshots-title::after {
@@ -1968,10 +1981,10 @@
     .screenshots-track {
       display: flex;
       gap: 20px;
-      padding: 40px 32px 40px;
+      padding: 60px 32px;
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       will-change: transform;
-      align-items: flex-start;
+      align-items: center;
     }
 
     .screenshot-item {
@@ -1981,21 +1994,13 @@
       overflow: hidden;
       box-shadow: 0 12px 32px rgba(0,0,0,0.14);
       border: 1px solid var(--chip);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
-      margin-top: 0;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+      transform: scale(0.82);
+      opacity: 0.55;
     }
 
     [data-theme="dark"] .screenshot-item {
       border-color: transparent;
-    }
-
-    .screenshot-item:nth-child(even) {
-      margin-top: 40px;
-    }
-
-    .screenshot-item:hover {
-      transform: translateY(-8px) scale(1.03);
-      box-shadow: 0 24px 48px rgba(0,0,0,0.2);
     }
 
     .screenshot-item img {
@@ -2287,9 +2292,9 @@
     </div>
   </div>
 
-  <!-- Formulario de avaliacao -->
-  <div class="container">
-    <div class="feedback reveal" id="avaliacao">
+  <!-- Formulario de avaliacao + QR code -->
+  <div class="feedback-qr-section" id="avaliacao">
+    <div class="feedback reveal">
       <div class="feedback-icon" aria-hidden="true">📝</div>
       <h3>Já testou o PETECO? Conte para a gente!</h3>
       <p>
@@ -2300,13 +2305,9 @@
         Responder formulário
       </a>
     </div>
-  </div>
-
-  <!-- QR Code do site -->
-  <div class="qr-section reveal">
-    <h2 class="qr-title">Acesse pelo celular</h2>
-    <p class="qr-desc">Escaneie o QR code para acessar esta página diretamente no seu dispositivo.</p>
-    <div class="qr-card">
+    <div class="qr-card reveal">
+      <h2 class="qr-title">Acesse pelo celular</h2>
+      <p class="qr-desc">Escaneie o QR code para acessar esta página diretamente no seu dispositivo.</p>
       <img
         src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=0&data=https://petecoo.github.io"
         alt="QR Code para https://petecoo.github.io"
@@ -2502,13 +2503,34 @@
         perView = Math.max(1, Math.round(outer.offsetWidth / (itemW + gap)));
       }
 
+      function updateScale() {
+        var items = track.querySelectorAll('.screenshot-item');
+        var centerIdx = current + Math.floor(perView / 2);
+        items.forEach(function (item, i) {
+          var dist = Math.abs(i - centerIdx);
+          var scale   = dist === 0 ? 1.28 : dist === 1 ? 0.95 : 0.82;
+          var opacity = dist === 0 ? 1    : dist === 1 ? 0.72 : 0.55;
+          var shadow  = dist === 0 ? '0 28px 56px rgba(0,0,0,0.26)' : '0 12px 32px rgba(0,0,0,0.14)';
+          item.style.transform  = 'scale(' + scale + ')';
+          item.style.opacity    = opacity;
+          item.style.boxShadow  = shadow;
+        });
+      }
+
       function moveTo(n, animate) {
+        var centerIdx = n + Math.floor(perView / 2);
+        var items     = track.querySelectorAll('.screenshot-item');
+        var target    = items[Math.min(centerIdx, items.length - 1)];
+        var translate = target.offsetLeft + itemW / 2 - outer.offsetWidth / 2;
+        if (translate < 0) translate = 0;
+
         if (animate === false) {
           track.style.transition = 'none';
         } else {
           track.style.transition = '';
         }
-        track.style.transform = 'translateX(-' + n * (itemW + gap) + 'px)';
+        track.style.transform = 'translateX(-' + translate + 'px)';
+        updateScale();
       }
 
       function goTo(n) {
@@ -2531,7 +2553,7 @@
         timer = setInterval(function () {
           measure();
           goTo(current + 1);
-        }, 1800);
+        }, 1600);
       }
 
       measure();
