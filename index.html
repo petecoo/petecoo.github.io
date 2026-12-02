@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PETECO: Tutoriais</title>
+  <title>PETECO</title>
   <link rel="icon" type="image/png" href="assets/icon/icon-1024.png" />
   <script>
     (function () {
@@ -311,7 +311,7 @@
     [data-theme="dark"] .theme-switch-thumb { transform: translateX(20px); }
 
     /* ancora das secoes */
-    #baixar, #sobre, #instalacao, #publicacoes, #notificacoes, #avaliacao, #contato {
+    #baixar, #sobre, #contato {
       scroll-margin-top: 76px;
     }
 
@@ -402,7 +402,7 @@
     .hero-logo {
       display: block;
       width: 120px;
-      margin: 0 0 20px;
+      margin: 0 0 8px;
     }
 
     .hero-logo img {
@@ -485,11 +485,7 @@
     }
 
     .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 20px;
+      display: none;
     }
 
     .hero-badge {
@@ -585,11 +581,13 @@
 
     .download-btn:disabled,
     .download-btn[aria-disabled="true"] {
-      opacity: 0.45;
+      background: var(--chip);
+      color: var(--on-surface-var);
+      box-shadow: none;
       cursor: not-allowed;
       pointer-events: none;
-      box-shadow: none;
       transform: none;
+      opacity: 1;
     }
 
     .download-info {
@@ -664,7 +662,7 @@
     }
 
     .about-card {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       background: var(--surface-soft);
       border-radius: var(--r-card);
@@ -700,10 +698,66 @@
     }
 
     .about-card .about-origin {
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--primary-text);
       text-align: center;
+      margin-top: 6px;
+    }
+
+    .about-layout {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .about-illustration-out {
+      width: 180px;
+      flex-shrink: 0;
+    }
+
+    .about-illustration-out img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (min-width: 860px) {
+      .about-layout {
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+      }
+      .about-card { flex: 1; max-width: unset; margin: 0; }
+      .about-illustration-out { width: 260px; }
+      .context-illust-out { width: 380px; }
+    }
+
+    .context-illust-out {
+      position: relative;
+    }
+
+    .context-illust-out img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .context-illust-out::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 4px 4px;
     }
 
     .hero-wave {
@@ -716,7 +770,7 @@
     }
 
     .hero-wave svg { display: block; width: 100%; height: 56px; }
-    .wave-fill { fill: var(--primary); }
+    .wave-fill { fill: #0A7A4A; }
 
     /* ============================================================
        FEATURES STRIP
@@ -1081,7 +1135,7 @@
       .hero h2::after { margin: 10px 0 0; }
       .hero-left p { font-size: 15px; max-width: none; text-align: left; text-align-last: left; }
       .hero-logo { width: 200px; align-self: center; }
-      .hero-badges { justify-content: center; align-self: stretch; }
+      .hero-badges { display: flex; justify-content: center; align-self: stretch; }
       .hero-nav-links { display: none; }
 
       .hero-cta-card { padding: 28px; gap: 18px; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
@@ -1129,12 +1183,254 @@
     /* ============================================================
        QUEM SOMOS
     ============================================================ */
+    /* destaques do sobre */
+    /* estilo colorido compartilhado: about-highlights, how-steps, tech-cards */
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 480px) {
+      .about-highlights { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .img-card {
+      background: var(--surface);
+      border: 1px solid var(--chip);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @media (min-width: 480px) {
+      .img-card { flex-direction: column; align-items: center; padding: 20px 18px; }
+    }
+
+    .img-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+    }
+
+    .img-card-img {
+      width: 80px;
+      height: 60px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--chip);
+    }
+
+    @media (min-width: 480px) {
+      .img-card-img { width: 180px; height: 135px; border-radius: 10px; }
+    }
+
+    .img-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .img-card-body {
+      text-align: left;
+      flex: 1;
+    }
+
+    @media (min-width: 480px) {
+      .img-card-body { text-align: center; flex: unset; }
+    }
+
+    .img-card-body strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: 4px;
+    }
+
+    .img-card-body p {
+      font-size: 12px;
+      color: var(--on-surface-var);
+      line-height: 1.55;
+    }
+
+    .color-card {
+      border-radius: var(--r-card);
+      padding: 28px 22px 36px;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      cursor: default;
+      border: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .color-card::before {
+      content: '';
+      position: absolute;
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      right: -24px; bottom: -24px;
+      transition: transform 0.4s ease;
+    }
+
+    .color-card::after {
+      content: '';
+      position: absolute;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      right: 36px; bottom: 36px;
+    }
+
+    .color-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
+    .color-card:hover::before { transform: scale(1.25); }
+
+    .color-card--green    { background: #0A7A4A; }
+    .color-card--amber    { background: #B45309; }
+    .color-card--indigo   { background: #3730A3; }
+    .color-card--pink     { background: #9D174D; }
+    .color-card--teal     { background: #0F766E; }
+    .color-card--orange   { background: #C2410C; }
+    .color-card--white {
+      background: #ffffff;
+    }
+    .color-card--white::before {
+      background: rgba(14,138,82,0.10);
+      width: 90px;
+      height: 90px;
+    }
+    .color-card--white::after {
+      background: rgba(14,138,82,0.06);
+    }
+    .color-card.color-card--white strong { color: #053D26; }
+    .color-card.color-card--white p      { color: rgba(5,61,38,0.70); }
+    .color-card.color-card--white .color-card-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #053D26;
+      color: #fff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .color-card--app        { background: #0A7A4A; }
+    .color-card--app-dark   { background: #065535; }
+    .color-card--app-deep   { background: #053D26; }
+    .color-card--app-amber  { background: #8B6210; }
+    .color-card--light-green { background: #7DCFAA; }
+    .color-card--light-amber { background: #E8B44A; }
+
+    .tech-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .tech-card-body { flex: 1; }
+
+    .color-card-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .color-card-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .how-step {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .how-step-body { flex: 1; }
+
+    .color-card strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .color-card p {
+      font-size: 11px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+    }
+
+    .color-card.color-card--light-green strong,
+    .color-card.color-card--light-amber strong { color: #1a1a1a; }
+    .color-card.color-card--light-green p,
+    .color-card.color-card--light-amber p { color: rgba(0,0,0,0.68); }
+    .color-card.color-card--light-green .color-card-num,
+    .color-card.color-card--light-amber .color-card-num { color: rgba(0,0,0,0.72); }
+
+    @media (min-width: 860px) {
+      .color-card { padding: 32px 26px 40px; }
+      .color-card strong { font-size: 13px; }
+      .color-card p { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-ready .about-highlight:nth-child(1) { transition-delay: 0s;   }
+      .reveal-ready .about-highlight:nth-child(2) { transition-delay: 0.1s; }
+      .reveal-ready .about-highlight:nth-child(3) { transition-delay: 0.2s; }
+    }
+
     .team-section {
       background: var(--surface);
       border-top: 1px solid var(--chip);
       padding: 56px 20px 64px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
+
+    /* particulas do quem somos */
+    .team-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      transition: transform 0.2s ease-out;
+    }
+
+    .team-dots span {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: dot-blink ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) { .team-dots { display: none; } }
+
+    .team-section > *:not(.team-dots) { position: relative; z-index: 1; }
 
     .team-section-logo {
       width: 64px;
@@ -1276,6 +1572,280 @@
       .footer-team .inst-full { font-size: 13px; }
       .team-card a { font-size: 13px; }
     }
+    /* ============================================================
+       COMO FUNCIONA
+    ============================================================ */
+    .how-section {
+      background: #0A7A4A;
+      padding: 56px 20px;
+    }
+
+    .how-inner { max-width: 960px; margin: 0 auto; }
+
+    .how-title {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 36px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .how-title::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+
+    .how-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .how-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .how-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 860px) {
+      .how-section { padding: 72px 40px; }
+      .how-title { font-size: 22px; }
+      .how-step { padding: 24px; }
+      .how-step strong { font-size: 14px; }
+      .how-step p { font-size: 13px; }
+      .how-layout {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+      .how-steps { flex: 1; }
+      .how-preview {
+        flex-shrink: 0;
+        width: 300px;
+        margin-top: 0;
+        justify-content: flex-start;
+        order: -1;
+      }
+      .how-preview img { max-width: 300px; }
+    }
+
+    /* ============================================================
+       CONTEXTO/PROBLEMA
+    ============================================================ */
+    .context-section {
+      background: var(--surface);
+      padding: 56px 20px;
+      border-top: 1px solid var(--chip);
+    }
+
+    .context-section .about-card { margin: 0 auto; max-width: 760px; flex: unset; padding-bottom: 32px; }
+
+    .context-card-header {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: -12px;
+    }
+
+    .context-card-header h2 { margin-bottom: 0; }
+
+    .context-card-img {
+      flex-shrink: 0;
+      margin-top: -28px;
+      margin-right: -22px;
+      margin-bottom: 0;
+    }
+
+    .context-card-img img {
+      width: 140px;
+      height: auto;
+      display: block;
+    }
+
+    @media (min-width: 860px) {
+      .context-card-img { margin-top: -36px; margin-right: -40px; }
+      .context-card-img img { width: 180px; }
+    }
+
+    .context-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .context-title {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .context-title::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+
+    .context-inner p {
+      font-size: 13.5px;
+      color: var(--on-surface-var);
+      line-height: 1.85;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* highlight_2: destaque grande centralizado no como-funciona */
+    .how-preview {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .how-preview img {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      display: block;
+    }
+
+    /* highlight_3: pequeno, flutuando à direita no contexto */
+    .context-p-with-img {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .context-text {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .context-illustration {
+      display: flex;
+      justify-content: center;
+    }
+
+    .context-illustration img {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      display: block;
+    }
+
+    @media (min-width: 720px) {
+      .context-p-with-img {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+      }
+      .context-text { flex: 1; }
+      .context-illustration {
+        flex-shrink: 0;
+        width: 400px;
+        justify-content: flex-end;
+      }
+      .context-illustration img { max-width: 400px; }
+      .context-inner { max-width: 1000px; }
+    }
+
+    @media (min-width: 860px) {
+      .context-section { padding: 72px 40px; }
+      .context-title { font-size: 22px; }
+      .context-inner p { font-size: 14px; }
+    }
+
+    /* ============================================================
+       TECNOLOGIAS
+    ============================================================ */
+    .tech-section {
+      background: var(--surface-soft);
+      padding: 56px 20px;
+      border-top: 1px solid var(--chip);
+    }
+
+    .tech-inner { max-width: 920px; margin: 0 auto; }
+
+    .tech-title {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .tech-title::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+
+    @media (min-width: 640px) {
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 860px) {
+      .tech-section { padding: 72px 40px; }
+      .tech-title { font-size: 22px; }
+      .tech-card { padding: 20px 22px; }
+      .tech-card strong { font-size: 14px; }
+      .tech-card p { font-size: 12.5px; }
+    }
+
+
+    /* logo flutuando */
+    @keyframes peteco-float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+
+    /* particulas do hero com transicao suave para o parallax */
+    .hero-dots { transition: transform 0.2s ease-out; }
+
+    /* entrada escalonada: como funciona */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-ready .how-step:nth-child(1).reveal { transition-delay: 0s;   }
+      .reveal-ready .how-step:nth-child(2).reveal { transition-delay: 0.1s; }
+      .reveal-ready .how-step:nth-child(3).reveal { transition-delay: 0.2s; }
+      .reveal-ready .how-step:nth-child(4).reveal { transition-delay: 0.3s; }
+    }
+
+    /* entrada escalonada: tecnologias */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-ready .tech-card:nth-child(1).reveal { transition-delay: 0s;    }
+      .reveal-ready .tech-card:nth-child(2).reveal { transition-delay: 0.08s; }
+      .reveal-ready .tech-card:nth-child(3).reveal { transition-delay: 0.16s; }
+      .reveal-ready .tech-card:nth-child(4).reveal { transition-delay: 0.24s; }
+    }
+
     /* carrossel de screenshots */
     .screenshots {
       position: relative;
@@ -1506,8 +2076,6 @@
 </head>
 <body>
 
-  <div class="top-bar">🧪 <strong>Aplicativo em fase de testes</strong> &middot; Trabalho de Conclusão de Curso do IFRR</div>
-
   <header>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu">
       <span class="menu-toggle-icon" aria-hidden="true"></span>
@@ -1517,7 +2085,7 @@
       <div class="logo-mark">
         <img src="assets/icon/icon-1024.png" alt="PETECO" />
       </div>
-      <h1>PETECO <span>Tutoriais</span></h1>
+      <h1>PETECO</h1>
     </div>
 
     <nav class="menu" aria-label="Menu da página">
@@ -1533,10 +2101,9 @@
         </li>
         <li><a href="#baixar">Baixar</a></li>
         <li><a href="#sobre">O que é</a></li>
-        <li><a href="#instalacao">Instalação</a></li>
-        <li><a href="#publicacoes">Publicações</a></li>
-        <li><a href="#notificacoes">Notificações</a></li>
-        <li><a href="#avaliacao">Avaliação</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+        <li><a href="tutoriais.html">Tutoriais</a></li>
         <li><a href="#contato">Quem somos</a></li>
       </ul>
     </nav>
@@ -1597,44 +2164,32 @@
         <div class="hero-logo">
           <img src="assets/images/logo.png" alt="PETECO" />
         </div>
-        <p class="hero-desc">Instale o aplicativo e comece a usar com a ajuda dos nossos tutoriais.</p>
+        <p class="hero-desc">Auxilie a reunir animais perdidos e seus tutores com alertas na sua região.</p>
         <div class="hero-badges">
           <span class="hero-badge">📱 Somente para Android</span>
-          <span class="hero-badge hero-badge-warn">🧪 Em fase de testes</span>
         </div>
         <div class="hero-nav-links">
-          <a href="#instalacao">Tutoriais</a>
           <a href="#sobre">O que é</a>
-          <a href="#publicacoes">Publicações</a>
-          <a href="#notificacoes">Notificações</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#tecnologias">Tecnologias</a>
+          <a href="tutoriais.html">Tutoriais</a>
           <a href="#contato">Quem somos</a>
         </div>
       </div>
 
       <div class="hero-right" id="baixar">
         <div class="hero-cta-card">
-          <ul class="download-notes">
-            <li>
-              <span aria-hidden="true">⚠️</span>
-              <span><strong>Avisos na instalação:</strong> o celular pode mostrar alertas. É normal. <a href="#instalacao">Veja como instalar</a>.</span>
-            </li>
-            <li>
-              <span aria-hidden="true">🔒</span>
-              <span><strong>Período de testes:</strong> o teste dura alguns dias. Os dados cadastrados serão usados só para fins acadêmicos e apagados ao final.</span>
-            </li>
-          </ul>
-          <button class="download-btn" id="downloadTrigger" type="button" disabled aria-disabled="true">
+          <div style="padding-bottom:14px;border-bottom:1px solid var(--chip);">
+            <div style="font-size:17px;font-weight:700;color:var(--on-surface);line-height:1.2;">Download</div>
+            <div style="font-size:12px;color:var(--on-surface-var);margin-top:4px;">Trabalho de Conclusão de Curso · IFRR</div>
+          </div>
+          <button class="download-btn" id="downloadTrigger" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/>
             </svg>
-            <span style="display:flex;flex-direction:column;align-items:center;gap:2px;">
-              <span>Baixar o PETECO</span>
-              <span style="font-size:11px;font-weight:400;opacity:0.8;">Periodo de testes encerrado</span>
-            </span>
+            <span>Baixar o PETECO</span>
           </button>
-          <span class="download-form download-form--disabled" aria-disabled="true">
-            <span>Formulario de avaliacao encerrado</span>
-          </span>
+          <p class="download-info">Arquivo <strong>.apk</strong> · Não disponível na loja oficial</p>
         </div>
       </div>
 
@@ -1675,27 +2230,19 @@
   </section>
 
   <div class="about" id="sobre">
-    <div class="about-card reveal">
-      <h2>O que é o PETECO?</h2>
-      <p>
-        O PETECO é um aplicativo que ajuda a reunir animais perdidos e seus tutores.
-        Hoje, quando um animal de estimação some, os avisos se espalham por vários meios, como grupos de
-        mensagens, redes sociais e cartazes, e chegam a pessoas aleatórias, muitas vezes
-        longe de onde o animal desapareceu.
-      </p>
-      <p>
-        O PETECO centraliza essas informações em um só lugar e avisa justamente quem está
-        dentro do raio da busca. O tutor publica fotos e informações, marca no mapa onde o
-        animal foi visto pela última vez e define a área do alerta.
-      </p>
-      <p>
-        Quem encontra um animal na rua também pode registrar o avistamento. Assim, cada
-        pessoa da comunidade ajuda na busca e aumenta as chances de o animal voltar para casa.
-      </p>
-      <p class="about-origin">
-        Desenvolvido por estudantes do Instituto Federal de Roraima (IFRR) como
-        Trabalho de Conclusão de Curso.
-      </p>
+    <div class="about-layout">
+      <div class="about-card reveal">
+        <h2>O que é o PETECO?</h2>
+        <p>
+          Aplicativo que centraliza buscas por animais perdidos e avisa, por notificação push, quem está dentro do raio de busca definido pelo tutor.
+        </p>
+        <p class="about-origin">
+          Trabalho de Conclusão de Curso · Instituto Federal de Roraima (IFRR)
+        </p>
+      </div>
+      <div class="about-illustration-out reveal">
+        <img src="assets/images/highlight_1.png" alt="Tela de busca por raio no PETECO">
+      </div>
     </div>
     <div class="hero-wave">
       <svg viewBox="0 0 1440 56" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
@@ -1704,218 +2251,109 @@
     </div>
   </div>
 
-  <div class="features">
-    <div class="features-title">
-      O que você pode fazer com o PETECO
-      <span>Reporte, aviste e ajude a reunir animais de estimação e tutores</span>
-    </div>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-card-img">
-          <img src="assets/images/highlight_1.png" alt="Comunidade de tutores" />
-        </div>
-        <div class="feature-card-body">
-          <strong>Comunidade de tutores</strong>
-          <p>Junte-se a outros tutores e ajude a cuidar dos animais da sua cidade.</p>
-        </div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card-img">
-          <img src="assets/images/highlight_2.png" alt="Reporte avistamentos" />
-        </div>
-        <div class="feature-card-body">
-          <strong>Reporte avistamentos</strong>
-          <p>Viu um animal na rua? Registre o avistamento e ajude quem está procurando.</p>
-        </div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-card-img">
-          <img src="assets/images/highlight_3.png" alt="Reencontros felizes" class="img-cover" />
-        </div>
-        <div class="feature-card-body">
-          <strong>Reencontros felizes</strong>
-          <p>Com alertas na sua região, mais pessoas ficam de olho e as chances de reencontro aumentam. O PETECO apoia a busca, mas o resultado depende da comunidade.</p>
+
+
+  <!-- Como funciona -->
+  <div class="how-section" id="como-funciona">
+    <div class="how-inner">
+      <h2 class="how-title">Como funciona</h2>
+      <div class="how-layout">
+        <div class="how-steps">
+          <div class="how-step color-card color-card--white reveal">
+            <div class="color-card-num">1</div>
+            <div class="how-step-body">
+              <strong>Tutor registra a ocorrência</strong>
+              <p>Publica fotos, marca o local no mapa e define o raio do alerta.</p>
+            </div>
+          </div>
+          <div class="how-step color-card color-card--white reveal">
+            <div class="color-card-num">2</div>
+            <div class="how-step-body">
+              <strong>PETECO notifica a comunidade</strong>
+              <p>Usuários na área recebem uma notificação push.</p>
+            </div>
+          </div>
+          <div class="how-step color-card color-card--white reveal">
+            <div class="color-card-num">3</div>
+            <div class="how-step-body">
+              <strong>Avistamentos são registrados</strong>
+              <p>Quem vê o animal registra com foto e localização.</p>
+            </div>
+          </div>
+          <div class="how-step color-card color-card--white reveal">
+            <div class="color-card-num">4</div>
+            <div class="how-step-body">
+              <strong>Tutor acompanha em tempo real</strong>
+              <p>Os avistamentos chegam em tempo real ao tutor.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="container">
+  <!-- Contexto/Problema -->
+  <div class="context-section">
+    <div class="about-card reveal" style="max-width:760px;">
+      <h2>Por que o PETECO?</h2>
+      <p>Quando um pet some, os avisos se espalham por grupos de mensagens e redes sociais, chegando a pessoas aleatórias, longe do local. Sem filtragem geográfica, quem poderia ajudar de verdade muitas vezes não fica sabendo.</p>
+      <p>O PETECO resolve isso usando localização para notificar só quem está perto, tornando a comunidade parte ativa da busca.</p>
+    </div>
+  </div>
 
-    <!-- 1. Instalacao -->
-    <div class="section" id="instalacao">
-      <div class="section-label">
-        <div class="icon" aria-hidden="true">1</div>
-        <div>
-          <h3>Instalação</h3>
-          <p>Como baixar e instalar o aplicativo no seu celular</p>
-        </div>
-      </div>
-
-      <div class="cards-grid">
-        <div class="card reveal">
-          <div class="video-wrap">
-            <iframe src="https://drive.google.com/file/d/19wFbgYo8C6nnEESu-XqVWkOMSeKbanHo/preview" allow="autoplay" allowfullscreen></iframe>
+  <!-- Tecnologias -->
+  <div class="tech-section" id="tecnologias">
+    <div class="tech-inner">
+      <h2 class="tech-title">Tecnologias</h2>
+      <div class="tech-grid">
+        <div class="tech-card color-card color-card--app reveal">
+          <div class="color-card-label">Aplicativo</div>
+          <div class="tech-card-body">
+            <strong>Flutter + Dart</strong>
+            <p>App Android com código único e interface nativa.</p>
           </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="badge badge-green">Instalação</span>
-            </div>
-            <div class="card-title">Baixar e instalar o PETECO</div>
-            <p style="font-size: 11px; color: var(--on-surface-var);">⚠️ Gravado em uma versão anterior desta página, mas o fluxo se mantém.</p>
-            <div class="card-desc">
-              Abra o site de tutoriais no seu celular Android e toque em
-              <strong>Baixar o PETECO</strong>. O celular pode avisar que o arquivo é nocivo,
-              mas é normal, já que o aplicativo ainda está em teste e não vem da loja.
-              Toque em <strong>Baixar mesmo assim</strong>, abra o arquivo e, se pedir, ative
-              <strong>Permitir desta fonte</strong> em <strong>Configurações</strong>.
-              Depois é só tocar em <strong>Instalar</strong>.
-            </div>
-            <div class="callout callout-tip">
-              <span class="callout-icon">💡</span>
-              <div>
-                <strong>Dica</strong>
-                As telas podem variar um pouco conforme a marca do celular.
-              </div>
-            </div>
+        </div>
+        <div class="tech-card color-card color-card--app-amber reveal">
+          <div class="color-card-label">API</div>
+          <div class="tech-card-body">
+            <strong>Laravel + PHP</strong>
+            <p>API REST no padrão MVC.</p>
+          </div>
+        </div>
+        <div class="tech-card color-card color-card--app reveal">
+          <div class="color-card-label">Banco de dados</div>
+          <div class="tech-card-body">
+            <strong>PostgreSQL + PostGIS</strong>
+            <p>Banco relacional com buscas por raio de distância.</p>
+          </div>
+        </div>
+        <div class="tech-card color-card color-card--app-amber reveal">
+          <div class="color-card-label">Notificações</div>
+          <div class="tech-card-body">
+            <strong>Firebase Cloud Messaging</strong>
+            <p>Notificações push para usuários na área de busca.</p>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- 2. Publicacoes -->
-    <div class="section" id="publicacoes">
-      <div class="section-label">
-        <div class="icon" aria-hidden="true">2</div>
-        <div>
-          <h3>Publicações</h3>
-          <p>Como reportar um animal de estimação perdido ou um animal avistado</p>
-        </div>
-      </div>
-
-      <div class="cards-grid two-col">
-
-        <div class="card reveal">
-          <div class="video-wrap">
-            <iframe src="https://drive.google.com/file/d/1VYfUOpFw4B1ptHlHJNXweqfuXwrA7SCI/preview" allow="autoplay" allowfullscreen></iframe>
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="badge badge-orange">Animal de estimação perdido</span>
-            </div>
-            <div class="card-title">Publicar um animal de estimação perdido</div>
-            <div class="card-desc">
-              Toque em <strong>Publicar</strong> e escolha <strong>"Meu pet sumiu"</strong>.
-              Em três etapas, você envia fotos e dados do animal, marca no mapa o
-              último lugar onde ele foi visto e define o raio do alerta.
-              No fim, o aplicativo mostra dicas para as primeiras horas da busca.
-            </div>
-            <div class="callout callout-tip">
-              <span class="callout-icon">💡</span>
-              <div>
-                <strong>Dica</strong>
-                O ponto exato no mapa não fica público, só uma área aproximada.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="video-wrap">
-            <iframe src="https://drive.google.com/file/d/16ahd8WInokpTp3t6vJPmMPEoceQerSL5/preview" allow="autoplay" allowfullscreen></iframe>
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="badge badge-green">Animal avistado</span>
-            </div>
-            <div class="card-title">Publicar um animal avistado</div>
-            <div class="card-desc">
-              Viu um animal na rua? Toque em <strong>Publicar</strong> e escolha
-              <strong>"Avistei um animal"</strong>. Adicione uma foto, informe os dados
-              dele, diga onde ele está agora e marque no mapa onde você o viu.
-              O contato é opcional.
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 3. Notificacoes e mapa -->
-    <div class="section" id="notificacoes">
-      <div class="section-label">
-        <div class="icon" aria-hidden="true">3</div>
-        <div>
-          <h3>Notificações e mapa</h3>
-          <p>Alertas, comentários e como explorar o mapa</p>
-        </div>
-      </div>
-
-      <div class="cards-grid two-col">
-
-        <div class="card reveal">
-          <div class="video-wrap">
-            <iframe src="https://drive.google.com/file/d/1VMMdFAWRoiw5uotlAtqHfWpjrfc-sk3w/preview" allow="autoplay" allowfullscreen></iframe>
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="badge badge-blue">Notificações</span>
-            </div>
-            <div class="card-title">Notificação e comentário</div>
-            <div class="card-desc">
-              Quando alguém publica um animal de estimação perdido perto de você, o PETECO envia uma
-              notificação. Toque nela para ver os detalhes. Se você viu o animal,
-              toque em <strong>"Vi este animal"</strong> e registre o avistamento.
-              Você também pode conversar com o dono pelos comentários.
-            </div>
-            <div class="callout callout-warn">
-              <span class="callout-icon">⚠️</span>
-              <div>
-                <strong>Atenção</strong>
-                Nunca pague para receber seu animal de volta. Desconfie de quem pedir
-                dinheiro ou dados bancários.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="video-wrap">
-            <iframe src="https://drive.google.com/file/d/18JfxCXRtVmUvxAJ9epGZNfv9qB2Ra2y3/preview" allow="autoplay" allowfullscreen></iframe>
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span class="badge badge-green">Mapa</span>
-            </div>
-            <div class="card-title">Mapa e Minhas publicações</div>
-            <div class="card-desc">
-              Na aba <strong>Mapa</strong>, os pinos laranja são animais de estimação perdidos e os
-              verdes são animais avistados. Toque em um pino para ver o resumo e a
-              área de busca. No <strong>Perfil</strong>, em
-              <strong>Minhas publicações</strong>, você acompanha tudo o que já publicou.
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- 4. Avaliacao -->
-    <div class="feedback" id="avaliacao">
-      <div class="feedback-icon" aria-hidden="true">📝</div>
-      <h3>Já testou o PETECO? Conte para a gente!</h3>
-      <p>
-        Depois de usar o aplicativo, responda ao formulário de avaliação. Leva poucos
-        minutos e a sua opinião é muito importante para o nosso Trabalho de Conclusão de Curso.
-      </p>
-      <button class="feedback-btn feedback-btn--disabled" type="button" disabled aria-disabled="true">
-        Formulario encerrado
-      </button>
-    </div>
-
   </div>
 
   <section class="team-section" id="contato">
+    <div class="team-dots" aria-hidden="true">
+      <span style="width:6px;height:6px;top:10%;left:5%;animation-duration:2.8s;animation-delay:0s;"></span>
+      <span style="width:4px;height:4px;top:25%;left:12%;animation-duration:3.5s;animation-delay:0.6s;"></span>
+      <span style="width:5px;height:5px;top:60%;left:4%;animation-duration:4.1s;animation-delay:1.2s;"></span>
+      <span style="width:3px;height:3px;top:80%;left:18%;animation-duration:3.8s;animation-delay:0.4s;"></span>
+      <span style="width:4px;height:4px;top:15%;left:30%;animation-duration:4.4s;animation-delay:1.5s;"></span>
+      <span style="width:5px;height:5px;top:75%;left:38%;animation-duration:3.2s;animation-delay:0.9s;"></span>
+      <span style="width:3px;height:3px;top:5%;left:52%;animation-duration:4.6s;animation-delay:2.0s;"></span>
+      <span style="width:6px;height:6px;top:45%;left:62%;animation-duration:2.9s;animation-delay:1.8s;"></span>
+      <span style="width:4px;height:4px;top:85%;left:70%;animation-duration:3.6s;animation-delay:0.3s;"></span>
+      <span style="width:5px;height:5px;top:20%;left:78%;animation-duration:4.0s;animation-delay:1.1s;"></span>
+      <span style="width:3px;height:3px;top:55%;left:88%;animation-duration:3.3s;animation-delay:0.7s;"></span>
+      <span style="width:4px;height:4px;top:90%;left:94%;animation-duration:4.8s;animation-delay:2.3s;"></span>
+      <span style="width:3px;height:3px;top:35%;left:95%;animation-duration:3.9s;animation-delay:0.5s;"></span>
+    </div>
     <img src="assets/images/logo.png" alt="PETECO" class="team-section-logo" />
     <h2>Quem somos</h2>
     <p class="team-inst">
@@ -2187,6 +2625,73 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
     })();
 
+  </script>
+
+  <script>
+    (function () {
+
+
+      /* particulas interativas no hero */
+      var hero = document.querySelector('.hero');
+      var dots = document.querySelector('.hero-dots');
+      if (hero && dots) {
+        hero.addEventListener('mousemove', function (e) {
+          var rect = hero.getBoundingClientRect();
+          var dx = (e.clientX - rect.left - rect.width  / 2) / (rect.width  / 2);
+          var dy = (e.clientY - rect.top  - rect.height / 2) / (rect.height / 2);
+          dots.style.transform = 'translate(' + (dx * 14) + 'px, ' + (dy * 8) + 'px)';
+        });
+        hero.addEventListener('mouseleave', function () { dots.style.transform = ''; });
+        hero.addEventListener('touchmove', function (e) {
+          var t = e.touches[0];
+          var rect = hero.getBoundingClientRect();
+          var dx = (t.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+          dots.style.transform = 'translate(' + (dx * 10) + 'px, 0)';
+        }, { passive: true });
+        hero.addEventListener('touchend', function () { dots.style.transform = ''; });
+      }
+
+      /* particulas interativas no quem somos */
+      var teamSection = document.querySelector('.team-section');
+      var teamDots    = document.querySelector('.team-dots');
+      if (teamSection && teamDots) {
+        teamSection.addEventListener('mousemove', function (e) {
+          var rect = teamSection.getBoundingClientRect();
+          var dx = (e.clientX - rect.left - rect.width  / 2) / (rect.width  / 2);
+          var dy = (e.clientY - rect.top  - rect.height / 2) / (rect.height / 2);
+          teamDots.style.transform = 'translate(' + (dx * 14) + 'px, ' + (dy * 8) + 'px)';
+        });
+        teamSection.addEventListener('mouseleave', function () { teamDots.style.transform = ''; });
+        teamSection.addEventListener('touchmove', function (e) {
+          var t = e.touches[0];
+          var rect = teamSection.getBoundingClientRect();
+          var dx = (t.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+          teamDots.style.transform = 'translate(' + (dx * 10) + 'px, 0)';
+        }, { passive: true });
+        teamSection.addEventListener('touchend', function () { teamDots.style.transform = ''; });
+      }
+
+      /* contador nos numeros do como funciona */
+      if (!('IntersectionObserver' in window)) return;
+      document.querySelectorAll('.color-card-num').forEach(function (el) {
+        var target = parseInt(el.textContent, 10);
+        var counted = false;
+        new IntersectionObserver(function (entries, obs) {
+          if (!entries[0].isIntersecting || counted) return;
+          counted = true;
+          obs.disconnect();
+          el.textContent = '0';
+          var i = 0;
+          var tick = function () {
+            i++;
+            el.textContent = i;
+            if (i < target) setTimeout(tick, 110);
+          };
+          setTimeout(tick, 200);
+        }, { threshold: 0.6 }).observe(el);
+      });
+
+    })();
   </script>
 
 </body>
