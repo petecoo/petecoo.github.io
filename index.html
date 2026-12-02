@@ -1109,6 +1109,66 @@
       border: none;
     }
 
+    /* QR code */
+    .qr-section {
+      background: var(--surface-soft);
+      padding: 56px 20px;
+      border-top: 1px solid var(--chip);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .qr-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .qr-title::after {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin: 10px auto 0;
+    }
+
+    .qr-desc {
+      font-size: 13px;
+      color: var(--on-surface-var);
+      max-width: 340px;
+      line-height: 1.7;
+    }
+
+    .qr-card {
+      background: var(--surface);
+      border: 1px solid var(--chip);
+      border-radius: var(--r-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-card img {
+      width: 180px;
+      height: 180px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .qr-url {
+      font-size: 12px;
+      color: var(--primary-text);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
     /* ============================================================
        DESKTOP (>= 860px)
     ============================================================ */
@@ -2104,6 +2164,7 @@
         <li><a href="#como-funciona">Como funciona</a></li>
         <li><a href="#tecnologias">Tecnologias</a></li>
         <li><a href="tutoriais.html">Tutoriais</a></li>
+        <li><a href="#avaliacao">Avaliação</a></li>
         <li><a href="#contato">Quem somos</a></li>
       </ul>
     </nav>
@@ -2173,6 +2234,7 @@
           <a href="#como-funciona">Como funciona</a>
           <a href="#tecnologias">Tecnologias</a>
           <a href="tutoriais.html">Tutoriais</a>
+          <a href="#avaliacao">Avaliação</a>
           <a href="#contato">Quem somos</a>
         </div>
       </div>
@@ -2335,6 +2397,35 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Formulario de avaliacao -->
+  <div class="container">
+    <div class="feedback reveal" id="avaliacao">
+      <div class="feedback-icon" aria-hidden="true">📝</div>
+      <h3>Já testou o PETECO? Conte para a gente!</h3>
+      <p>
+        Depois de usar o aplicativo, responda ao formulário de avaliação. Leva poucos
+        minutos e a sua opinião é muito importante para o nosso Trabalho de Conclusão de Curso.
+      </p>
+      <a class="feedback-btn" href="#" target="_blank" rel="noopener">
+        Responder formulário
+      </a>
+    </div>
+  </div>
+
+  <!-- QR Code do site -->
+  <div class="qr-section reveal">
+    <h2 class="qr-title">Acesse pelo celular</h2>
+    <p class="qr-desc">Escaneie o QR code para acessar esta página diretamente no seu dispositivo.</p>
+    <div class="qr-card">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=0&data=https://petecoo.github.io"
+        alt="QR Code para https://petecoo.github.io"
+        loading="lazy"
+      >
+      <span class="qr-url">petecoo.github.io</span>
     </div>
   </div>
 
