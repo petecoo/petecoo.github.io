@@ -2019,119 +2019,6 @@
       .screenshots-track { padding: 50px 60px 50px; gap: 28px; }
     }
 
-    /* modal de download */
-    @keyframes modal-fade-in {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    @keyframes modal-slide-up {
-      from { opacity: 0; transform: translateY(24px) scale(0.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: modal-fade-in 0.25s ease both;
-    }
-
-    .modal {
-      background: var(--surface);
-      border-radius: 20px;
-      max-width: 440px;
-      width: 100%;
-      padding: 32px 28px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.3);
-      animation: modal-slide-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    }
-
-    .modal-icon { font-size: 36px; line-height: 1; }
-
-    .modal h2 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--on-surface);
-      margin: 0;
-    }
-
-    .modal p {
-      font-size: 14px;
-      color: var(--on-surface-var);
-      line-height: 1.9;
-      margin: 0;
-      text-align: justify;
-      hyphens: auto;
-    }
-
-    .modal p strong { color: var(--on-surface); }
-
-    .modal-contact {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: var(--on-surface-var);
-      line-height: 1.9;
-      text-align: justify;
-      hyphens: auto;
-    }
-
-    .modal-contact a { color: var(--primary-text); font-weight: 600; text-decoration: none; }
-    .modal-contact a:hover { text-decoration: underline; }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .modal-btn-cancel {
-      flex: 1;
-      padding: 11px 16px;
-      background: none;
-      border: 1px solid var(--chip);
-      border-radius: var(--r-pill);
-      color: var(--on-surface-var);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .modal-btn-confirm {
-      flex: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      background: var(--primary);
-      border: none;
-      border-radius: var(--r-pill);
-      color: var(--on-primary);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .modal-btn-confirm:hover { background: var(--primary-dark); }
-    .modal-btn-cancel:hover { background: var(--chip); }
   </style>
 </head>
 <body>
@@ -2245,12 +2132,12 @@
             <div style="font-size:17px;font-weight:700;color:var(--on-surface);line-height:1.2;">Download</div>
             <div style="font-size:12px;color:var(--on-surface-var);margin-top:4px;">Trabalho de Conclusão de Curso · IFRR</div>
           </div>
-          <button class="download-btn" id="downloadTrigger" type="button">
+          <a class="download-btn" href="https://github.com/liliangeovana/peteco-tutoriais/releases/download/v1.0.0/app-prd-release.apk" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/>
             </svg>
             <span>Baixar o PETECO</span>
-          </button>
+          </a>
           <p class="download-info">Arquivo <strong>.apk</strong> · Não disponível na loja oficial</p>
         </div>
       </div>
@@ -2590,27 +2477,6 @@
     })();
   </script>
 
-  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <h2 id="modalTitle">Antes de baixar</h2>
-      <p>
-        O PETECO é um <strong>aplicativo em fase de testes</strong>, desenvolvido como Trabalho de Conclusão de Curso no IFRR.
-        Por não estar disponível na loja oficial, o celular pode exibir alertas de segurança durante a instalação.
-        <strong>É normal.</strong> Você pode ignorá-los com segurança.
-      </p>
-      <div class="modal-contact">
-        Tem dúvidas na instalação? Veja o <a href="#instalacao" id="modalInstallLink">primeiro vídeo de instalação</a> antes de baixar.
-        Para outras dúvidas, fale com a equipe pelos e-mails em <a href="#contato" id="modalContactLink">Quem somos</a>.
-      </div>
-      <div class="modal-actions">
-        <button class="modal-btn-cancel" id="modalCancel">Cancelar</button>
-        <a class="modal-btn-confirm" id="modalConfirm" href="https://github.com/liliangeovana/peteco-tutoriais/releases/download/v1.0.0/app-prd-release.apk" target="_blank" rel="noopener">
-          Baixar
-        </a>
-      </div>
-    </div>
-  </div>
-
   <script>
     /* carrossel de screenshots - loop infinito */
     (function () {
@@ -2695,26 +2561,6 @@
       window.addEventListener('resize', function () { measure(); moveTo(current, false); });
     })();
 
-    (function () {
-      var modal       = document.getElementById('downloadModal');
-      var downloadBtn = document.getElementById('downloadTrigger');
-      var cancelBtn   = document.getElementById('modalCancel');
-      var confirmBtn  = document.getElementById('modalConfirm');
-      var contactLink = document.getElementById('modalContactLink');
-      var installLink = document.getElementById('modalInstallLink');
-      if (!modal || !downloadBtn) return;
-
-      function openModal()  { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
-      function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
-
-      downloadBtn.addEventListener('click', openModal);
-      cancelBtn.addEventListener('click', closeModal);
-      confirmBtn.addEventListener('click', closeModal);
-      contactLink.addEventListener('click', closeModal);
-      installLink.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-    })();
 
   </script>
 
