@@ -1058,6 +1058,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 12px;
     }
 
@@ -1116,21 +1117,20 @@
       border-top: 1px solid var(--chip);
       display: flex;
       flex-direction: column;
-      align-items: stretch;
+      align-items: center;
       gap: 20px;
-      max-width: 1000px;
-      margin: 0 auto;
     }
 
     @media (min-width: 720px) {
       .feedback-qr-section {
         flex-direction: row;
         align-items: stretch;
-        max-width: none;
+        justify-content: center;
         padding: 56px 40px;
+        gap: 24px;
       }
-      .feedback-qr-section .feedback { flex: 1; }
-      .feedback-qr-section .qr-card  { flex-shrink: 0; width: 240px; }
+      .feedback-qr-section .feedback { flex: 0 1 560px; }
+      .feedback-qr-section .qr-card  { flex-shrink: 0; width: 260px; }
     }
 
     /* QR code */
