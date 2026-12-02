@@ -103,7 +103,7 @@
        HEADER
     ============================================================ */
     header {
-      background: var(--surface);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1.5' fill='rgba(25,186,116,0.12)'/%3E%3C/svg%3E") repeat;
       padding: 0 20px;
       display: flex;
       align-items: center;
@@ -659,6 +659,7 @@
     .about {
       background: var(--surface);
       padding: 32px 16px 0;
+      margin-top: -1px;
     }
 
     .about-card {
@@ -698,11 +699,11 @@
     }
 
     .about-card .about-origin {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--primary-text);
       text-align: center;
-      margin-top: 6px;
+      margin-top: -6px;
     }
 
     .about-layout {
@@ -1114,7 +1115,6 @@
     .feedback-qr-section {
       background: var(--surface-soft);
       padding: 56px 20px;
-      border-top: 1px solid var(--chip);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1717,8 +1717,8 @@
     .context-section {
       background: var(--surface);
       padding: 56px 20px;
-      border-top: 1px solid var(--chip);
     }
+
 
     .context-section .about-card { margin: 0 auto; max-width: 760px; flex: unset; padding-bottom: 32px; }
 
@@ -1851,7 +1851,6 @@
     .tech-section {
       background: var(--surface-soft);
       padding: 56px 20px;
-      border-top: 1px solid var(--chip);
     }
 
     .tech-inner { max-width: 920px; margin: 0 auto; }
@@ -1923,18 +1922,26 @@
     .screenshots {
       position: relative;
       z-index: 2;
-      background: var(--surface);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1.5' fill='rgba(25,186,116,0.12)'/%3E%3C/svg%3E") repeat;
       padding: 0;
       margin-top: -1px;
-      overflow: hidden;
     }
 
-.screenshots-dots {
+    .screenshots::after {
+      content: '';
       position: absolute;
-      top: 0;
+      bottom: 0;
       left: 0;
       right: 0;
-      height: 50%;
+      height: 160px;
+      background: linear-gradient(to bottom, transparent, var(--surface));
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .screenshots-dots {
+      position: absolute;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
@@ -1952,6 +1959,8 @@
     }
 
     .screenshots-title {
+      position: relative;
+      z-index: 4;
       text-align: center;
       font-size: 20px;
       font-weight: 700;
@@ -1971,7 +1980,10 @@
     }
 
     .screenshots-track-outer {
-      overflow: hidden;
+      position: relative;
+      z-index: 4;
+      overflow-x: clip;
+      overflow-y: visible;
       cursor: grab;
       user-select: none;
     }
@@ -1980,8 +1992,8 @@
 
     .screenshots-track {
       display: flex;
-      gap: 20px;
-      padding: 60px 32px;
+      gap: 16px;
+      padding: 72px 32px;
       transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       will-change: transform;
       align-items: center;
@@ -1992,9 +2004,8 @@
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.14);
       border: 1px solid var(--chip);
-      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
       transform: scale(0.82);
       opacity: 0.55;
     }
@@ -2021,7 +2032,7 @@
 
     @media (min-width: 860px) {
       .screenshot-item { flex: 0 0 190px; }
-      .screenshots-track { padding: 50px 60px 50px; gap: 28px; }
+      .screenshots-track { padding: 80px 60px; gap: 28px; }
     }
 
   </style>
@@ -2188,11 +2199,12 @@
       <div class="about-card reveal">
         <h2>O que é o PETECO?</h2>
         <p>
-          Aplicativo que centraliza buscas por animais perdidos e avisa, por notificação push, quem está dentro do raio de busca definido pelo tutor.
+          Perdeu seu pet? O PETECO pode auxiliar a encontrá-lo. Você publica o alerta, define a área de busca no mapa e o aplicativo notifica automaticamente as pessoas que estão por perto, transformando a vizinhança em uma rede de busca.
         </p>
-        <p class="about-origin">
-          Trabalho de Conclusão de Curso · Instituto Federal de Roraima (IFRR)
+        <p>
+          Sem depender de grupos de WhatsApp ou posts que se perdem no feed, o aviso chega direto pra quem pode realmente ajudar, no momento certo.
         </p>
+        <p class="about-origin">Trabalho de Conclusão de Curso<br>Instituto Federal de Roraima (IFRR)</p>
       </div>
       <div class="about-illustration-out reveal">
         <img src="assets/images/highlight_1.png" alt="Tela de busca por raio no PETECO">
@@ -2479,22 +2491,30 @@
   </script>
 
   <script>
-    /* carrossel de screenshots - loop infinito */
+    /* carrossel de screenshots - loop infinito seamless */
     (function () {
       var outer = document.getElementById('ssTrackOuter');
       var track = document.getElementById('ssTrack');
       if (!outer || !track) return;
 
-      /* duplica os itens para loop continuo */
       var origItems = Array.prototype.slice.call(track.querySelectorAll('.screenshot-item'));
       var origTotal = origItems.length;
-      origItems.forEach(function (el) { track.appendChild(el.cloneNode(true)); });
 
-      var current = 0;
+      /* estrutura final: [clones_do_fim | originais | clones_do_inicio]
+         ao ir para direita alem dos originais: teleporta de volta ao equivalente original
+         ao ir para esquerda antes dos originais: teleporta para frente ao equivalente original */
+      origItems.forEach(function (el) { track.appendChild(el.cloneNode(true)); });
+      origItems.slice().reverse().forEach(function (el) {
+        track.insertBefore(el.cloneNode(true), track.firstChild);
+      });
+
+      /* current aponta para o primeiro original (indice origTotal) */
+      var current = origTotal;
       var itemW   = 0;
       var gap     = 0;
       var perView = 1;
       var timer;
+      var jumping = false;
 
       function measure() {
         var style = getComputedStyle(track);
@@ -2504,16 +2524,14 @@
       }
 
       function updateScale() {
-        var items = track.querySelectorAll('.screenshot-item');
+        var items     = track.querySelectorAll('.screenshot-item');
         var centerIdx = current + Math.floor(perView / 2);
         items.forEach(function (item, i) {
-          var dist = Math.abs(i - centerIdx);
-          var scale   = dist === 0 ? 1.28 : dist === 1 ? 0.95 : 0.82;
-          var opacity = dist === 0 ? 1    : dist === 1 ? 0.72 : 0.55;
-          var shadow  = dist === 0 ? '0 28px 56px rgba(0,0,0,0.26)' : '0 12px 32px rgba(0,0,0,0.14)';
-          item.style.transform  = 'scale(' + scale + ')';
-          item.style.opacity    = opacity;
-          item.style.boxShadow  = shadow;
+          var dist    = Math.abs(i - centerIdx);
+          var scale   = dist === 0 ? 1.28 : dist === 1 ? 0.88 : 0.75;
+          var opacity = dist === 0 ? 1    : dist === 1 ? 0.70 : 0.50;
+          item.style.transform = 'scale(' + scale + ')';
+          item.style.opacity   = opacity;
         });
       }
 
@@ -2523,48 +2541,59 @@
         var target    = items[Math.min(centerIdx, items.length - 1)];
         var translate = target.offsetLeft + itemW / 2 - outer.offsetWidth / 2;
         if (translate < 0) translate = 0;
-
-        if (animate === false) {
-          track.style.transition = 'none';
-        } else {
-          track.style.transition = '';
-        }
-        track.style.transform = 'translateX(-' + translate + 'px)';
+        track.style.transition = animate === false ? 'none' : '';
+        track.style.transform  = 'translateX(-' + translate + 'px)';
         updateScale();
       }
 
       function goTo(n) {
+        if (jumping) return;
         measure();
         current = n;
         moveTo(current, true);
-        /* quando chega na copia, volta silenciosamente ao original */
-        if (current >= origTotal) {
+
+        var needsLoop = current >= origTotal * 2 || current < origTotal;
+        if (needsLoop) {
+          jumping = true;
           setTimeout(function () {
-            current = current - origTotal;
-            moveTo(current, false);
-            /* forcas reflow antes de reativar transicao */
+            if (current >= origTotal * 2) current -= origTotal;
+            else                          current += origTotal;
+
+            /* congela transicoes dos itens e aplica escalas corretas sem animacao */
+            var items = track.querySelectorAll('.screenshot-item');
+            items.forEach(function (item) { item.style.transition = 'none'; });
+            updateScale();
+
+            /* teleporta o track sem animacao */
+            var centerIdx = current + Math.floor(perView / 2);
+            var target    = items[Math.min(centerIdx, items.length - 1)];
+            var translate = target.offsetLeft + itemW / 2 - outer.offsetWidth / 2;
+            if (translate < 0) translate = 0;
+            track.style.transition = 'none';
+            track.style.transform  = 'translateX(-' + translate + 'px)';
+
+            /* forca reflow e reativa transicoes */
             track.getBoundingClientRect();
             track.style.transition = '';
-          }, 500);
+            items.forEach(function (item) { item.style.transition = ''; });
+
+            jumping = false;
+          }, 450);
         }
       }
 
       function startAuto() {
-        timer = setInterval(function () {
-          measure();
-          goTo(current + 1);
-        }, 1600);
+        timer = setInterval(function () { measure(); goTo(current + 1); }, 1600);
       }
 
       measure();
-      moveTo(0, false);
+      moveTo(current, false);
       startAuto();
 
       outer.addEventListener('mouseenter', function () { clearInterval(timer); });
       outer.addEventListener('mouseleave', function () { startAuto(); });
 
-      /* drag */
-      var startX = 0;
+      var startX   = 0;
       var dragging = false;
       outer.addEventListener('mousedown', function (e) { startX = e.clientX; dragging = true; });
       outer.addEventListener('mouseup', function (e) {
@@ -2573,7 +2602,6 @@
         if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
       });
 
-      /* touch */
       outer.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
       outer.addEventListener('touchend', function (e) {
         var diff = startX - e.changedTouches[0].clientX;
