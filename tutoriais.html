@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETECO: Tutoriais</title>
+  <link rel="icon" type="image/png" href="assets/icon/icon-1024.png" />
+  <script>
+    (function () {
+      var s = localStorage.getItem('theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && sys)) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Poppins';
+      src: url('assets/fonts/Poppins-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('assets/fonts/Poppins-Medium.ttf') format('truetype');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('assets/fonts/Poppins-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('assets/fonts/Poppins-Bold.ttf') format('truetype');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --primary:           #19BA74;
+      --primary-dark:      #15A566;
+      --primary-text:      #0B7D4C;
+      --on-primary:        #181D27;
+      --primary-container: #E6F7EF;
+      --surface-soft:      #F2F2F5;
+      --surface:           #FFFFFF;
+      --on-surface:        #181D27;
+      --on-surface-var:    #5F6466;
+      --chip:              #E4E5EA;
+      --warning-bg:        #FEF3C7;
+      --warning-text:      #92400E;
+      --r-card:            24px;
+      --r-chip:            14px;
+      --r-pill:            999px;
+    }
+
+    [data-theme="dark"] {
+      --primary:           #2EE89A;
+      --primary-dark:      #22D68A;
+      --primary-text:      #5AEAAB;
+      --on-primary:        #0D1117;
+      --primary-container: #0D4A30;
+      --surface-soft:      #0F1623;
+      --surface:           #1C2538;
+      --on-surface:        #F4F7FB;
+      --on-surface-var:    #B8C6D6;
+      --chip:              #2E3F56;
+      --warning-bg:        #4A2E08;
+      --warning-text:      #FDE68A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--surface-soft);
+      color: var(--on-surface);
+      min-height: 100vh;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      background: var(--surface);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .header-brand-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--on-surface-var);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .logo-mark { display: none; }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    [data-theme="dark"] .logo-mark img {
+      padding: 0;
+    }
+
+    header h1 { font-size: 17px; font-weight: 700; }
+
+    /* ============================================================
+       MENU
+    ============================================================ */
+    .menu { position: static; margin-left: auto; }
+
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      background: none;
+      color: var(--on-surface);
+      border: 0;
+      border-radius: var(--r-chip);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle:focus-visible,
+    .menu-links a:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 2px; }
+
+    .menu-toggle-icon,
+    .menu-toggle-icon::before,
+    .menu-toggle-icon::after {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .menu-toggle-icon::before,
+    .menu-toggle-icon::after { content: ''; position: absolute; left: 0; }
+    .menu-toggle-icon::before { top: -5px; }
+    .menu-toggle-icon::after  { top: 5px; }
+
+    .menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 40;
+    }
+
+    .menu.open .menu-backdrop { display: block; }
+
+    .menu-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 16px;
+      border-bottom: 1px solid var(--chip);
+      margin-bottom: 8px;
+    }
+
+    .menu-drawer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--on-surface-var);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .menu-close {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      color: var(--on-surface-var);
+      border-radius: var(--r-chip);
+    }
+
+    .menu-close:hover { background: var(--chip); }
+
+    .menu-links {
+      list-style: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 80vw;
+      background: var(--surface);
+      padding: 20px 12px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 50;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+      overflow-y: auto;
+    }
+
+    .menu.open .menu-links { transform: translateX(0); }
+
+    .menu-links a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--r-chip);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .menu-links a:hover { background: var(--primary-container); color: var(--primary-text); }
+
+    /* switch modo escuro */
+    .theme-switch {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+      padding: 0;
+    }
+
+    .theme-switch-icon { display: flex; align-items: center; color: var(--on-surface-var); user-select: none; }
+
+    .theme-switch-track {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--chip);
+      border-radius: var(--r-pill);
+      transition: background 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .theme-switch-track { background: var(--primary); }
+
+    .theme-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.20);
+      transition: transform 0.25s ease;
+    }
+
+    [data-theme="dark"] .theme-switch-thumb { transform: translateX(20px); }
+
+    /* ancora das secoes */
+    #instalacao, #publicacoes, #notificacoes, #avaliacao {
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 860px) {
+      header { padding: 0 40px; height: 68px; gap: 16px; }
+      header h1 { font-size: 19px; }
+
+      .menu-toggle { display: none; }
+      .menu-backdrop { display: none !important; }
+      .menu-drawer-header { display: none; }
+      .logo-mark { display: block; width: 40px; height: 40px; flex-shrink: 0; }
+
+      .menu-links,
+      .menu.open .menu-links {
+        position: static;
+        transform: none;
+        width: auto;
+        max-width: none;
+        flex-direction: row;
+        background: none;
+        box-shadow: none;
+        padding: 0;
+        gap: 4px;
+        transition: none;
+      }
+
+      .menu-links a { font-size: 13px; padding: 8px 12px; border-radius: var(--r-pill); }
+    }
+
+    /* ============================================================
+       ANIMACOES DE REVEAL
+    ============================================================ */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal-ready .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+      }
+      .reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
+    }
+
+    /* ============================================================
+       CONTAINER
+    ============================================================ */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    /* ============================================================
+       SECAO
+    ============================================================ */
+    .section { margin-bottom: 48px; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-label .icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary-container);
+      border-radius: var(--r-chip);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-text);
+      flex-shrink: 0;
+    }
+
+    .section-label h3  { font-size: 15px; font-weight: 700; }
+    .section-label p   { font-size: 12px; color: var(--on-surface-var); margin-top: 1px; }
+
+    /* ============================================================
+       GRADE DE CARDS
+    ============================================================ */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ============================================================
+       CARD
+    ============================================================ */
+    .card {
+      background: var(--surface);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(25,186,116,0.14);
+    }
+
+    .video-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: var(--chip);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .video-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .card-body {
+      padding: 20px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-meta { display: flex; align-items: center; gap: 8px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-green  { background: var(--primary-container); color: var(--primary-text); }
+    .badge-orange { background: #FEF3C7; color: #92400E; }
+    .badge-blue   { background: #DBEAFE; color: #1E40AF; }
+
+    [data-theme="dark"] .badge-orange { background: #3D2208; color: #FCD34D; }
+    [data-theme="dark"] .badge-blue   { background: #1e3a5f; color: #93C5FD; }
+
+    .card-title { font-size: 15px; font-weight: 700; color: var(--on-surface); line-height: 1.35; }
+
+    .card-desc {
+      text-align: justify;
+      hyphens: auto;
+      font-size: 13px;
+      color: var(--on-surface-var);
+      line-height: 1.85;
+    }
+
+    .callout {
+      text-align: justify;
+      hyphens: auto;
+      border-radius: var(--r-chip);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      line-height: 1.8;
+      display: flex;
+      gap: 8px;
+    }
+
+    .callout-tip  { background: var(--primary-container); color: var(--primary-text); }
+    .callout-warn { background: var(--warning-bg);        color: var(--warning-text); }
+
+    .callout-icon { font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+    .callout strong { font-weight: 700; }
+    .callout > div > strong:first-child { display: block; margin-bottom: 1px; }
+
+    /* ============================================================
+       AVALIACAO
+    ============================================================ */
+    .feedback {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--r-card);
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feedback-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--primary-container);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .feedback h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+
+    .feedback p {
+      max-width: 460px;
+      font-size: 13px;
+      color: var(--on-surface-var);
+      line-height: 1.8;
+      text-align: justify;
+      text-align-last: center;
+      hyphens: auto;
+    }
+
+    .feedback-btn {
+      margin-top: 4px;
+      display: inline-block;
+      background: var(--primary);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: var(--r-pill);
+      transition: background 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .feedback-btn:hover { background: var(--primary-dark); }
+    .feedback-btn:focus-visible { outline: 3px solid var(--primary-text); outline-offset: 3px; }
+
+    .feedback-btn--disabled,
+    .feedback-btn:disabled {
+      background: var(--chip);
+      color: var(--on-surface-var);
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+      border: none;
+    }
+
+    /* ============================================================
+       DESKTOP (>= 860px)
+    ============================================================ */
+    @media (min-width: 860px) {
+
+      .container { max-width: 1080px; padding: 56px 40px 96px; }
+
+      .section { margin-bottom: 68px; }
+      .section-label { margin-bottom: 28px; }
+      .section-label .icon { width: 42px; height: 42px; font-size: 20px; }
+      .section-label h3 { font-size: 18px; }
+      .section-label p  { font-size: 13px; }
+
+      .cards-grid,
+      .cards-grid.two-col { flex-direction: column; gap: 24px; }
+
+      .card { flex-direction: row; align-items: stretch; }
+
+      .video-wrap {
+        width: 360px;
+        aspect-ratio: unset;
+        min-height: 480px;
+        flex-shrink: 0;
+      }
+
+      .card-body { flex: 1; padding: 36px 40px; justify-content: center; gap: 16px; }
+      .card-meta { gap: 10px; }
+      .card-title { font-size: 18px; }
+      .card-desc  { font-size: 14px; }
+      .callout    { font-size: 13px; padding: 12px 16px; }
+
+      .feedback { padding: 40px; }
+      .feedback h3 { font-size: 20px; }
+      .feedback p { font-size: 14px; }
+    }
+
+    /* ============================================================
+       RODAPE
+    ============================================================ */
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 12px;
+      color: var(--on-surface-var);
+    }
+
+    footer span { color: var(--primary-text); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu">
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="header-brand">
+      <div class="logo-mark">
+        <img src="assets/icon/icon-1024.png" alt="PETECO" />
+      </div>
+      <h1>PETECO</h1>
+    </div>
+
+    <nav class="menu" aria-label="Menu da página">
+      <div class="menu-backdrop"></div>
+      <ul class="menu-links" id="menu-links">
+        <li class="menu-drawer-header">
+          <span class="menu-drawer-title">Menu</span>
+          <button class="menu-close" aria-label="Fechar menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </li>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="#instalacao">Instalação</a></li>
+        <li><a href="#publicacoes">Publicações</a></li>
+        <li><a href="#notificacoes">Notificações</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Modo escuro">
+      <span class="theme-switch-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="12" cy="4"  r="1.5"/>
+          <circle cx="12" cy="20" r="1.5"/>
+          <circle cx="4"  cy="12" r="1.5"/>
+          <circle cx="20" cy="12" r="1.5"/>
+          <circle cx="6.34"  cy="6.34"  r="1.2"/>
+          <circle cx="17.66" cy="17.66" r="1.2"/>
+          <circle cx="17.66" cy="6.34"  r="1.2"/>
+          <circle cx="6.34"  cy="17.66" r="1.2"/>
+        </svg>
+      </span>
+      <span class="theme-switch-track">
+        <span class="theme-switch-thumb"></span>
+      </span>
+      <span class="theme-switch-icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </span>
+    </button>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. Instalacao -->
+    <div class="section" id="instalacao">
+      <div class="section-label">
+        <div class="icon" aria-hidden="true">1</div>
+        <div>
+          <h3>Instalação</h3>
+          <p>Como baixar e instalar o aplicativo no seu celular</p>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <div class="card reveal">
+          <div class="video-wrap">
+            <iframe src="https://drive.google.com/file/d/19wFbgYo8C6nnEESu-XqVWkOMSeKbanHo/preview" allow="autoplay" allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge badge-green">Instalação</span>
+            </div>
+            <div class="card-title">Baixar e instalar o PETECO</div>
+            <p style="font-size: 11px; color: var(--on-surface-var);">⚠️ Gravado em uma versão anterior desta página, mas o fluxo se mantém.</p>
+            <div class="card-desc">
+              Abra o site de tutoriais no seu celular Android e toque em
+              <strong>Baixar o PETECO</strong>. O celular pode avisar que o arquivo é nocivo,
+              mas é normal, já que o aplicativo ainda está em teste e não vem da loja.
+              Toque em <strong>Baixar mesmo assim</strong>, abra o arquivo e, se pedir, ative
+              <strong>Permitir desta fonte</strong> em <strong>Configurações</strong>.
+              Depois é só tocar em <strong>Instalar</strong>.
+            </div>
+            <div class="callout callout-tip">
+              <span class="callout-icon">💡</span>
+              <div>
+                <strong>Dica</strong>
+                As telas podem variar um pouco conforme a marca do celular.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Publicacoes -->
+    <div class="section" id="publicacoes">
+      <div class="section-label">
+        <div class="icon" aria-hidden="true">2</div>
+        <div>
+          <h3>Publicações</h3>
+          <p>Como reportar um animal de estimação perdido ou um animal avistado</p>
+        </div>
+      </div>
+      <div class="cards-grid two-col">
+        <div class="card reveal">
+          <div class="video-wrap">
+            <iframe src="https://drive.google.com/file/d/1VYfUOpFw4B1ptHlHJNXweqfuXwrA7SCI/preview" allow="autoplay" allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge badge-orange">Animal de estimação perdido</span>
+            </div>
+            <div class="card-title">Publicar um animal de estimação perdido</div>
+            <div class="card-desc">
+              Toque em <strong>Publicar</strong> e escolha <strong>"Meu pet sumiu"</strong>.
+              Em três etapas, você envia fotos e dados do animal, marca no mapa o
+              último lugar onde ele foi visto e define o raio do alerta.
+              No fim, o aplicativo mostra dicas para as primeiras horas da busca.
+            </div>
+            <div class="callout callout-tip">
+              <span class="callout-icon">💡</span>
+              <div>
+                <strong>Dica</strong>
+                O ponto exato no mapa não fica público, só uma área aproximada.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="video-wrap">
+            <iframe src="https://drive.google.com/file/d/16ahd8WInokpTp3t6vJPmMPEoceQerSL5/preview" allow="autoplay" allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge badge-green">Animal avistado</span>
+            </div>
+            <div class="card-title">Publicar um animal avistado</div>
+            <div class="card-desc">
+              Viu um animal na rua? Toque em <strong>Publicar</strong> e escolha
+              <strong>"Avistei um animal"</strong>. Adicione uma foto, informe os dados
+              dele, diga onde ele está agora e marque no mapa onde você o viu.
+              O contato é opcional.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Notificacoes e mapa -->
+    <div class="section" id="notificacoes">
+      <div class="section-label">
+        <div class="icon" aria-hidden="true">3</div>
+        <div>
+          <h3>Notificações e mapa</h3>
+          <p>Alertas, comentários e como explorar o mapa</p>
+        </div>
+      </div>
+      <div class="cards-grid two-col">
+        <div class="card reveal">
+          <div class="video-wrap">
+            <iframe src="https://drive.google.com/file/d/1VMMdFAWRoiw5uotlAtqHfWpjrfc-sk3w/preview" allow="autoplay" allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge badge-blue">Notificações</span>
+            </div>
+            <div class="card-title">Notificação e comentário</div>
+            <div class="card-desc">
+              Quando alguém publica um animal de estimação perdido perto de você, o PETECO envia uma
+              notificação. Toque nela para ver os detalhes. Se você viu o animal,
+              toque em <strong>"Vi este animal"</strong> e registre o avistamento.
+              Você também pode conversar com o dono pelos comentários.
+            </div>
+            <div class="callout callout-warn">
+              <span class="callout-icon">⚠️</span>
+              <div>
+                <strong>Atenção</strong>
+                Nunca pague para receber seu animal de volta. Desconfie de quem pedir
+                dinheiro ou dados bancários.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="video-wrap">
+            <iframe src="https://drive.google.com/file/d/18JfxCXRtVmUvxAJ9epGZNfv9qB2Ra2y3/preview" allow="autoplay" allowfullscreen></iframe>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge badge-green">Mapa</span>
+            </div>
+            <div class="card-title">Mapa e Minhas publicações</div>
+            <div class="card-desc">
+              Na aba <strong>Mapa</strong>, os pinos laranja são animais de estimação perdidos e os
+              verdes são animais avistados. Toque em um pino para ver o resumo e a
+              área de busca. No <strong>Perfil</strong>, em
+              <strong>Minhas publicações</strong>, você acompanha tudo o que já publicou.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Avaliacao -->
+    <div class="feedback" id="avaliacao">
+      <div class="feedback-icon" aria-hidden="true">📝</div>
+      <h3>Já testou o PETECO? Conte para a gente!</h3>
+      <p>
+        Depois de usar o aplicativo, responda ao formulário de avaliação. Leva poucos
+        minutos e a sua opinião é muito importante para o nosso Trabalho de Conclusão de Curso.
+      </p>
+      <button class="feedback-btn feedback-btn--disabled" type="button" disabled aria-disabled="true">
+        Formulario encerrado
+      </button>
+    </div>
+
+  </div>
+
+  <footer>
+    Feito com <span>&#10084;</span> pela equipe <span>PETECO</span> &middot; Boa Vista (RR)
+  </footer>
+
+  <script>
+    (function () {
+      /* dark mode toggle */
+      var html   = document.documentElement;
+      var toggle = document.getElementById('themeToggle');
+
+      function isDark() { return html.getAttribute('data-theme') === 'dark'; }
+
+      function syncSwitch() {
+        toggle.setAttribute('aria-checked', isDark() ? 'true' : 'false');
+      }
+
+      syncSwitch();
+
+      toggle.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncSwitch();
+      });
+
+      /* menu drawer */
+      var menu     = document.querySelector('.menu');
+      var menuBtn  = document.querySelector('.menu-toggle');
+      var backdrop = menu.querySelector('.menu-backdrop');
+
+      function setMenuOpen(open) {
+        menu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setMenuOpen(!menu.classList.contains('open'));
+      });
+
+      backdrop.addEventListener('click', function () { setMenuOpen(false); });
+
+      var closeBtn = menu.querySelector('.menu-close');
+      if (closeBtn) closeBtn.addEventListener('click', function () { setMenuOpen(false); });
+
+      menu.querySelectorAll('.menu-links a').forEach(function (link) {
+        link.addEventListener('click', function () { setMenuOpen(false); });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenuOpen(false);
+      });
+
+      /* scroll suave com easing personalizado */
+      function smoothScrollTo(target, duration) {
+        var headerH = document.querySelector('header') ? document.querySelector('header').offsetHeight : 0;
+        var start   = window.scrollY;
+        var end     = target.getBoundingClientRect().top + start - headerH - 8;
+        var startT  = null;
+
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+
+        function step(ts) {
+          if (!startT) startT = ts;
+          var elapsed  = ts - startT;
+          var progress = Math.min(elapsed / duration, 1);
+          window.scrollTo(0, start + (end - start) * easeInOutCubic(progress));
+          if (progress < 1) requestAnimationFrame(step);
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var id = link.getAttribute('href').slice(1);
+          var el = document.getElementById(id);
+          if (!el) return;
+          e.preventDefault();
+          smoothScrollTo(el, 700);
+        });
+      });
+
+      /* animacao de entrada ao rolar */
+      if (!('IntersectionObserver' in window)) return;
+
+      var items = document.querySelectorAll('.reveal');
+      html.classList.add('reveal-ready');
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle('is-visible', entry.isIntersecting);
+        });
+      }, { threshold: 0.2 });
+
+      items.forEach(function (el) { observer.observe(el); });
+
+    })();
+  </script>
+
+</body>
+</html>
